@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Autia · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;450;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0A1628;
+  --navy-2: #0F2A4A;
+  --navy-3: #15355C;
+  --cyan: #00CFFF;
+  --cyan-dim: rgba(0, 207, 255, 0.15);
+  --cyan-faint: rgba(0, 207, 255, 0.08);
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-2: #F5F4EF;
+  --ink: #0A1628;
+  --ink-2: #4A5568;
+  --ink-3: #8B96A8;
+  --ink-4: #C4CCD6;
+  --border: rgba(10, 22, 40, 0.08);
+  --border-strong: rgba(10, 22, 40, 0.14);
+  --success: #10B981;
+  --success-bg: #D1FAE5;
+  --warning: #F59E0B;
+  --warning-bg: #FEF3C7;
+  --danger: #EF4444;
+  --danger-bg: #FEE2E2;
+  --font-sans: 'Geist', -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR — EXPANDED
+   ======================================== */
+.sidebar {
+  width: 232px;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--cyan);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 17px; height: 17px; color: var(--navy); }
+
+.logo-text { display: flex; flex-direction: column; gap: 1px; }
+.logo-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: white;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.logo-tag {
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.02em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px;
+}
+.sidebar-nav::-webkit-scrollbar { width: 0; }
+
+.nav-section { margin-bottom: 14px; }
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 10px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.7);
+  transition: all 0.12s ease;
+  font-size: 13px;
+  font-weight: 400;
+  position: relative;
+  margin-bottom: 1px;
+}
+.nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+.nav-item.active {
+  color: white;
+  background: rgba(0, 207, 255, 0.12);
+  font-weight: 500;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--cyan);
+  border-radius: 0 2px 2px 0;
+}
+.nav-item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.55);
+}
+.nav-item:hover svg, .nav-item.active svg { color: var(--cyan); }
+
+.nav-item .nav-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  font-weight: 500;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+.nav-item .nav-count {
+  margin-left: auto;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  padding: 12px 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.user-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.user-block:hover { background: rgba(255,255,255,0.04); }
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00CFFF, #0088B8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-weight: 500;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.user-info { flex: 1; min-width: 0; overflow: hidden; }
+.user-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.user-role {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-block-actions {
+  color: rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+}
+.user-block-actions svg { width: 14px; height: 14px; }
+
+/* ========================================
+   MAIN
+   ======================================== */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+  background: rgba(250, 250, 247, 0.85);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.breadcrumb .current { color: var(--ink); font-weight: 500; }
+.breadcrumb svg { width: 14px; height: 14px; color: var(--ink-4); }
+
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.search-wrap {
+  position: relative;
+  width: 280px;
+}
+.search-wrap svg.search-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--ink-3); }
+.search-wrap input {
+  width: 100%;
+  padding: 7px 10px 7px 32px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+.search-wrap input:focus { outline: none; border-color: var(--cyan); background: var(--surface); box-shadow: 0 0 0 3px var(--cyan-dim); }
+.search-wrap input::placeholder { color: var(--ink-3); }
+.kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--ink-2);
+  position: relative;
+  transition: all 0.15s ease;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn .dot-notif {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--danger);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+}
+.btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+.btn-primary:hover { background: var(--navy-3); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn svg { width: 14px; height: 14px; }
+
+/* ========================================
+   CONTENT
+   ======================================== */
+.content { padding: 24px 28px 40px; max-width: 1600px; width: 100%; }
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.page-title-block { display: flex; flex-direction: column; gap: 6px; }
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 450;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.022em;
+}
+.page-subtitle { font-size: 13px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--success); position: relative;
+}
+.live-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--success);
+  opacity: 0.3;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.6); opacity: 0; } }
+
+.segmented {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+}
+.segmented button {
+  padding: 5px 12px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.15s ease;
+}
+.segmented button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* ========================================
+   METRICS
+   ======================================== */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+.metric:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(10, 22, 40, 0.04); }
+
+.metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.metric-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.metric-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.metric-icon svg { width: 14px; height: 14px; }
+.metric-icon.success { background: var(--success-bg); color: var(--success); }
+.metric-icon.warning { background: var(--warning-bg); color: var(--warning); }
+.metric-icon.danger { background: var(--danger-bg); color: var(--danger); }
+.metric-icon.neutral { background: var(--surface-2); color: var(--ink-2); }
+.metric-icon.info { background: rgba(0, 207, 255, 0.12); color: #0088B8; }
+
+.metric-value {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.metric-value .unit {
+  font-size: 15px;
+  color: var(--ink-3);
+  font-weight: 400;
+  margin-left: 2px;
+  letter-spacing: -0.01em;
+}
+
+.metric-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+}
+.trend.up { color: var(--success); }
+.trend.down { color: var(--danger); }
+.trend svg { width: 10px; height: 10px; }
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-head {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.card-title-wrap { display: flex; align-items: center; gap: 10px; }
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.005em;
+}
+.card-title svg { width: 14px; height: 14px; color: var(--ink-2); }
+.count-badge {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+.card-actions { display: flex; align-items: center; gap: 4px; }
+.text-link {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.15s ease;
+}
+.text-link:hover { color: var(--cyan); }
+.text-link svg { width: 12px; height: 12px; }
+
+/* ========================================
+   ALERTS
+   ======================================== */
+.alert-list { padding: 4px 0; }
+.alert-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid var(--border);
+}
+.alert-row:last-child { border-bottom: none; }
+.alert-row:hover { background: var(--surface-2); }
+
+.alert-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.alert-icon.danger { background: var(--danger-bg); color: var(--danger); }
+.alert-icon.warning { background: var(--warning-bg); color: var(--warning); }
+.alert-icon.neutral { background: var(--surface-2); color: var(--ink-2); }
+.alert-icon svg { width: 15px; height: 15px; }
+
+.alert-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.alert-title { font-size: 13px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.alert-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.alert-meta { font-size: 11px; color: var(--ink-3); }
+
+.pill {
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.pill-danger { background: var(--danger-bg); color: #991B1B; }
+.pill-warning { background: var(--warning-bg); color: #92400E; }
+.pill-neutral { background: var(--surface-2); color: var(--ink-2); }
+.pill-success { background: var(--success-bg); color: #065F46; }
+.pill-info { background: rgba(0, 207, 255, 0.12); color: #0369A1; }
+
+.chevron { color: var(--ink-4); display: flex; align-items: center; }
+.chevron svg { width: 14px; height: 14px; }
+
+/* ========================================
+   TABLE
+   ======================================== */
+.table-wrap { padding: 0; }
+.table-scroll { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.data-table th {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  text-align: left;
+  padding: 10px 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: background 0.15s ease; cursor: pointer; }
+.data-table tbody tr:hover { background: var(--surface-2); }
+.cell-mono { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.cell-muted { color: var(--ink-2); }
+
+.driver-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatar-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+.avatar-sm.c1 { background: #FEF3C7; color: #92400E; }
+.avatar-sm.c2 { background: #DBEAFE; color: #1E40AF; }
+.avatar-sm.c3 { background: #E0F2FE; color: #075985; }
+.avatar-sm.c4 { background: #FCE7F3; color: #9F1239; }
+.avatar-sm.c5 { background: var(--success-bg); color: #065F46; }
+
+/* ========================================
+   GPS WIDGET
+   ======================================== */
+.gps-widget { padding: 0; position: relative; }
+.gps-map {
+  height: 240px;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0, 207, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(0, 207, 255, 0.06) 0%, transparent 45%),
+    linear-gradient(135deg, #0A1628 0%, #15355C 100%);
+  position: relative;
+  overflow: hidden;
+}
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 207, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 207, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.map-point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.map-point::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+  animation: ping 2.5s ease-out infinite;
+}
+@keyframes ping {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.map-point.active { background: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+.map-point.warning { background: var(--warning); color: var(--warning); }
+.map-point.danger { background: var(--danger); color: var(--danger); }
+
+.map-stats {
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  border-top: 1px solid var(--border);
+}
+.map-stat-label { font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; font-weight: 500; }
+.map-stat-val {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+.map-stat-val .suffix { font-size: 11px; color: var(--ink-3); font-weight: 400; margin-left: 3px; letter-spacing: 0; }
+
+/* ========================================
+   EXPOSURE
+   ======================================== */
+.exposure { padding: 18px; }
+.exposure-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.exposure-score {
+  font-family: var(--font-sans);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.exposure-score .scale { font-size: 16px; color: var(--ink-3); font-weight: 400; letter-spacing: -0.01em; }
+.exposure-tag {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--warning-bg);
+  color: #92400E;
+}
+
+.exposure-bar {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: flex;
+}
+.exposure-bar div { height: 100%; }
+.exposure-bar .green { background: var(--success); width: 62%; }
+.exposure-bar .yellow { background: var(--warning); width: 26%; }
+.exposure-bar .red { background: var(--danger); width: 12%; }
+
+.exposure-breakdown { display: flex; flex-direction: column; gap: 10px; }
+.exposure-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+.exposure-item-left { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.exposure-dot { width: 7px; height: 7px; border-radius: 2px; }
+.exposure-dot.g { background: var(--success); }
+.exposure-dot.y { background: var(--warning); }
+.exposure-dot.r { background: var(--danger); }
+.exposure-item-val { font-family: var(--font-mono); color: var(--ink); font-weight: 500; font-size: 12px; }
+
+/* ========================================
+   COMPLIANCE
+   ======================================== */
+.compliance { padding: 18px; }
+.compliance-list { display: flex; flex-direction: column; gap: 14px; }
+.compliance-item { display: flex; flex-direction: column; gap: 6px; }
+.compliance-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+.compliance-row-left { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+.compliance-row-left svg { width: 13px; height: 13px; color: var(--ink-2); }
+.compliance-pct { font-family: var(--font-mono); font-size: 12px; color: var(--ink); font-weight: 500; }
+.compliance-track { height: 4px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.compliance-fill { height: 100%; border-radius: 99px; }
+.compliance-fill.good { background: var(--success); }
+.compliance-fill.warn { background: var(--warning); }
+.compliance-fill.bad { background: var(--danger); }
+
+/* ========================================
+   ANIMATION
+   ======================================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeIn 0.4s ease-out forwards;
+}
+.fade-in:nth-child(1) { animation-delay: 0.04s; }
+.fade-in:nth-child(2) { animation-delay: 0.08s; }
+.fade-in:nth-child(3) { animation-delay: 0.12s; }
+.fade-in:nth-child(4) { animation-delay: 0.16s; }
+.fade-in:nth-child(5) { animation-delay: 0.2s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1280px) {
+  .metrics { grid-template-columns: repeat(3, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .search-wrap { width: 180px; }
+  .sidebar { width: 200px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR EXPANDED -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17l9-11 9 11M3 17h18M7 17v4M17 17v4"/></svg>
+      </div>
+      <div class="logo-text">
+        <div class="logo-name">Autia</div>
+        <div class="logo-tag">Fleet Intelligence</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-section">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Entidades</div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M5 17a2 2 0 01-2-2v-3l2-5h14l2 5v3a2 2 0 01-2 2M5 17v2M19 17v2M7 14h.01M17 14h.01"/></svg>
+          <span>Vehículos</span>
+          <span class="nav-count">52</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0114 0v1"/></svg>
+          <span>Conductores</span>
+          <span class="nav-count">38</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M7 7V5a2 2 0 012-2h6a2 2 0 012 2v2M12 11v3M8 17v3M16 17v3"/></svg>
+          <span>Flotas</span>
+          <span class="nav-count">4</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M21 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>Clientes</span>
+          <span class="nav-count">12</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Operación</div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 7h7l-5.5 4.5 2 7L12 16l-6 4.5 2-7L2.5 9h7L12 2z"/></svg>
+          <span>Operaciones</span>
+          <span class="nav-count">23</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M3 8l9-5 9 5M7 12h10M7 16h6"/></svg>
+          <span>Logística</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3 2.7-2.7z"/></svg>
+          <span>Mantenimiento</span>
+          <span class="nav-count">7</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <span>Control de acceso</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+          <span>Comercial</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Transversal</div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          <span>GPS</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0"/></svg>
+          <span>Alertas</span>
+          <span class="nav-badge">5</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Inteligencia</div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>Reportes</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Administración</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-block">
+        <div class="user-avatar">JE</div>
+        <div class="user-info">
+          <div class="user-name">Javier Edwards</div>
+          <div class="user-role">Autia Admin</div>
+        </div>
+        <div class="user-block-actions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="topbar">
+      <nav class="breadcrumb">
+        <span>Autia</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <span class="current">Dashboard</span>
+      </nav>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input placeholder="Buscar vehículo, conductor, OT...">
+          <span class="kbd">⌘K</span>
+        </div>
+        <button class="icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0"/></svg>
+          <span class="dot-notif"></span>
+        </button>
+        <button class="icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        </button>
+        <button class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Exportar
+        </button>
+        <button class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Nueva asignación
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <header class="page-header fade-in">
+        <div class="page-title-block">
+          <h1 class="page-title">Estado general de la operación</h1>
+          <div class="page-subtitle">
+            <span class="live-dot"></span>
+            Actualizado hace 4 minutos · 52 vehículos monitoreados en tiempo real
+          </div>
+        </div>
+        <div class="segmented">
+          <button>Hoy</button>
+          <button class="active">Semana</button>
+          <button>Mes</button>
+          <button>Personalizado</button>
+        </div>
+      </header>
+
+      <section class="metrics">
+        <div class="metric fade-in">
+          <div class="metric-head">
+            <span class="metric-label">Vehículos activos</span>
+            <div class="metric-icon success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 01-2-2v-3l2-5h14l2 5v3a2 2 0 01-2 2"/></svg>
+            </div>
+          </div>
+          <div class="metric-value">48<span class="unit">/52</span></div>
+          <div class="metric-foot">
+            <span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l10-10M17 7H8M17 7v9"/></svg>+2</span>
+            <span>vs ayer · 92% disponibilidad</span>
+          </div>
+        </div>
+
+        <div class="metric fade-in">
+          <div class="metric-head">
+            <span class="metric-label">Asignaciones hoy</span>
+            <div class="metric-icon info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+          </div>
+          <div class="metric-value">23</div>
+          <div class="metric-foot">
+            <span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l10-10M17 7H8M17 7v9"/></svg>+15%</span>
+            <span>6 en curso · 17 pendientes</span>
+          </div>
+        </div>
+
+        <div class="metric fade-in">
+          <div class="metric-head">
+            <span class="metric-label">Alertas activas</span>
+            <div class="metric-icon danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9l-8.5 14.3a2 2 0 001.7 3H20.5a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            </div>
+          </div>
+          <div class="metric-value">5</div>
+          <div class="metric-foot">
+            <span class="trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7l10 10M17 17V8M17 17H8"/></svg>−1</span>
+            <span>2 críticas · 3 medias</span>
+          </div>
+        </div>
+
+        <div class="metric fade-in">
+          <div class="metric-head">
+            <span class="metric-label">OTs abiertas</span>
+            <div class="metric-icon warning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3 2.7-2.7z"/></svg>
+            </div>
+          </div>
+          <div class="metric-value">7</div>
+          <div class="metric-foot">
+            <span class="trend" style="color: var(--warning)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>2</span>
+            <span>vencidas · 5 en plazo</span>
+          </div>
+        </div>
+
+        <div class="metric fade-in">
+          <div class="metric-head">
+            <span class="metric-label">Docs por vencer</span>
+            <div class="metric-icon neutral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/></svg>
+            </div>
+          </div>
+          <div class="metric-value">12</div>
+          <div class="metric-foot">
+            <span style="color: var(--ink-2); font-family: var(--font-mono); font-weight: 500; font-size: 11px;">30d</span>
+            <span>rev. técnica, seguros, circul.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+
+        <div class="card fade-in">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0"/></svg>
+                Alertas activas
+              </h3>
+              <span class="count-badge">5</span>
+            </div>
+            <div class="card-actions">
+              <a class="text-link">Ver todas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+            </div>
+          </div>
+          <div class="alert-list">
+            <div class="alert-row">
+              <div class="alert-icon danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9l-8.5 14.3a2 2 0 001.7 3H20.5a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+              <div class="alert-body">
+                <div class="alert-title"><span class="alert-id">BBJK-42</span>Revisión técnica vencida</div>
+                <div class="alert-meta">Toyota Hilux · Flota Norte · hace 3 días</div>
+              </div>
+              <span class="pill pill-danger">Crítico</span>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+            </div>
+            <div class="alert-row">
+              <div class="alert-icon danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <div class="alert-body">
+                <div class="alert-title"><span class="alert-id">LLMN-91</span>Seguro obligatorio vence mañana</div>
+                <div class="alert-meta">Chevrolet N300 · Flota Sur · vence 21/04</div>
+              </div>
+              <span class="pill pill-danger">Urgente</span>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+            </div>
+            <div class="alert-row">
+              <div class="alert-icon warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3 2.7-2.7z"/></svg></div>
+              <div class="alert-body">
+                <div class="alert-title"><span class="alert-id">OT #1047</span>Sin actualización hace 5 días</div>
+                <div class="alert-meta">Mantención preventiva · M. Rojas (taller)</div>
+              </div>
+              <span class="pill pill-warning">Media</span>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+            </div>
+            <div class="alert-row">
+              <div class="alert-icon warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0114 0v1"/></svg></div>
+              <div class="alert-body">
+                <div class="alert-title">Conductor J. Pérez · Licencia vence en 12 días</div>
+                <div class="alert-meta">Clase B · renovar antes del 02/05</div>
+              </div>
+              <span class="pill pill-warning">Media</span>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+            </div>
+            <div class="alert-row">
+              <div class="alert-icon neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></div>
+              <div class="alert-body">
+                <div class="alert-title">Flota Norte · 3 vehículos sin lectura GPS</div>
+                <div class="alert-meta">BBJK-12, CCRR-88, DDMM-04 · última señal hace 2h</div>
+              </div>
+              <span class="pill pill-neutral">Baja</span>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+                Monitoreo en terreno
+              </h3>
+              <span class="count-badge">48 activos</span>
+            </div>
+            <div class="card-actions">
+              <a class="text-link">Abrir mapa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            </div>
+          </div>
+          <div class="gps-widget">
+            <div class="gps-map">
+              <div class="map-grid"></div>
+              <div class="map-point active" style="top: 28%; left: 18%;"></div>
+              <div class="map-point active" style="top: 45%; left: 32%;"></div>
+              <div class="map-point active" style="top: 62%; left: 25%;"></div>
+              <div class="map-point active" style="top: 35%; left: 55%;"></div>
+              <div class="map-point active" style="top: 70%; left: 48%;"></div>
+              <div class="map-point warning" style="top: 22%; left: 68%;"></div>
+              <div class="map-point active" style="top: 55%; left: 72%;"></div>
+              <div class="map-point danger" style="top: 40%; left: 82%;"></div>
+              <div class="map-point active" style="top: 78%; left: 78%;"></div>
+              <div class="map-point active" style="top: 15%; left: 42%;"></div>
+            </div>
+            <div class="map-stats">
+              <div>
+                <div class="map-stat-label">En ruta</div>
+                <div class="map-stat-val">42<span class="suffix">unidades</span></div>
+              </div>
+              <div>
+                <div class="map-stat-label">Detenidos</div>
+                <div class="map-stat-val">4<span class="suffix">unidades</span></div>
+              </div>
+              <div>
+                <div class="map-stat-label">Sin señal</div>
+                <div class="map-stat-val" style="color: var(--danger)">2<span class="suffix">unidades</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-3">
+        <div class="card fade-in">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h3 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Asignaciones en curso
+              </h3>
+              <span class="count-badge">6</span>
+            </div>
+            <div class="card-actions">
+              <a class="text-link">Ver todas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vehículo</th>
+                    <th>Conductor</th>
+                    <th>Cliente</th>
+                    <th>Inicio</th>
+                    <th>Progreso</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-mono">BBJK-12</td>
+                    <td><div class="driver-cell"><div class="avatar-sm c1">MG</div><span>M. González</span></div></td>
+                    <td class="cell-muted">Minera Norte</td>
+                    <td class="cell-mono cell-muted">08:30</td>
+                    <td class="cell-mono">8/12</td>
+                    <td><span class="pill pill-success">En ruta</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-mono">LLMN-07</td>
+                    <td><div class="driver-cell"><div class="avatar-sm c2">FT</div><span>F. Torres</span></div></td>
+                    <td class="cell-muted">COPEC</td>
+                    <td class="cell-mono cell-muted">09:15</td>
+                    <td class="cell-mono">5/9</td>
+                    <td><span class="pill pill-success">En ruta</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-mono">PPRR-33</td>
+                    <td><div class="driver-cell"><div class="avatar-sm c3">AM</div><span>A. Muñoz</span></div></td>
+                    <td class="cell-muted">ARAMCO</td>
+                    <td class="cell-mono cell-muted">10:00</td>
+                    <td class="cell-mono">3/14</td>
+                    <td><span class="pill pill-warning">Demorado</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-mono">QQWW-55</td>
+                    <td><div class="driver-cell"><div class="avatar-sm c4">RS</div><span>R. Silva</span></div></td>
+                    <td class="cell-muted">Minera Norte</td>
+                    <td class="cell-mono cell-muted">10:30</td>
+                    <td class="cell-mono">2/7</td>
+                    <td><span class="pill pill-success">En ruta</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-mono">VVBB-19</td>
+                    <td><div class="driver-cell"><div class="avatar-sm c5">JC</div><span>J. Contreras</span></div></td>
+                    <td class="cell-muted">COPEC</td>
+                    <td class="cell-mono cell-muted">11:00</td>
+                    <td class="cell-mono">1/10</td>
+                    <td><span class="pill pill-info">Iniciando</span></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-mono">TTJJ-04</td>
+                    <td><div class="driver-cell"><div class="avatar-sm c1">DA</div><span>D. Araya</span></div></td>
+                    <td class="cell-muted">ARAMCO</td>
+                    <td class="cell-mono cell-muted">11:45</td>
+                    <td class="cell-mono">0/6</td>
+                    <td><span class="pill pill-neutral">Programado</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card fade-in">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <h3 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Exposición al riesgo
+                </h3>
+              </div>
+            </div>
+            <div class="exposure">
+              <div class="exposure-head">
+                <div class="exposure-score">34<span class="scale">/100</span></div>
+                <span class="exposure-tag">Moderado</span>
+              </div>
+              <div class="exposure-bar">
+                <div class="green"></div>
+                <div class="yellow"></div>
+                <div class="red"></div>
+              </div>
+              <div class="exposure-breakdown">
+                <div class="exposure-item">
+                  <div class="exposure-item-left"><div class="exposure-dot g"></div>Bajo riesgo</div>
+                  <span class="exposure-item-val">32 veh.</span>
+                </div>
+                <div class="exposure-item">
+                  <div class="exposure-item-left"><div class="exposure-dot y"></div>Riesgo medio</div>
+                  <span class="exposure-item-val">14 veh.</span>
+                </div>
+                <div class="exposure-item">
+                  <div class="exposure-item-left"><div class="exposure-dot r"></div>Riesgo alto</div>
+                  <span class="exposure-item-val">6 veh.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card fade-in">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <h3 class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                  Cumplimiento por dominio
+                </h3>
+              </div>
+            </div>
+            <div class="compliance">
+              <div class="compliance-list">
+                <div class="compliance-item">
+                  <div class="compliance-row">
+                    <div class="compliance-row-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/></svg>Documentación</div>
+                    <span class="compliance-pct">88%</span>
+                  </div>
+                  <div class="compliance-track"><div class="compliance-fill good" style="width: 88%"></div></div>
+                </div>
+                <div class="compliance-item">
+                  <div class="compliance-row">
+                    <div class="compliance-row-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3 2.7-2.7z"/></svg>Mantenimiento</div>
+                    <span class="compliance-pct">72%</span>
+                  </div>
+                  <div class="compliance-track"><div class="compliance-fill warn" style="width: 72%"></div></div>
+                </div>
+                <div class="compliance-item">
+                  <div class="compliance-row">
+                    <div class="compliance-row-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 10-16 0c0 6 8 13 8 13z"/></svg>GPS / Telemetría</div>
+                    <span class="compliance-pct">95%</span>
+                  </div>
+                  <div class="compliance-track"><div class="compliance-fill good" style="width: 95%"></div></div>
+                </div>
+                <div class="compliance-item">
+                  <div class="compliance-row">
+                    <div class="compliance-row-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0114 0v1"/></svg>Conductores</div>
+                    <span class="compliance-pct">91%</span>
+                  </div>
+                  <div class="compliance-track"><div class="compliance-fill good" style="width: 91%"></div></div>
+                </div>
+                <div class="compliance-item">
+                  <div class="compliance-row">
+                    <div class="compliance-row-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M3 8l9-5 9 5"/></svg>Logística</div>
+                    <span class="compliance-pct">64%</span>
+                  </div>
+                  <div class="compliance-track"><div class="compliance-fill bad" style="width: 64%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
